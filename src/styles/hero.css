@@ -47,65 +47,30 @@
   pointer-events: none;
 }
 
-.scene__beam {
-  position: absolute;
-  left: 50%;
-  top: -4%;
-  width: 22%;
-  height: 66%;
-  transform: translateX(-50%);
-  background:
-    repeating-linear-gradient(90deg, rgb(253 244 236 / 0.08) 0 1px, transparent 1px 7px),
-    linear-gradient(180deg, rgb(253 244 236 / 0.34) 0%, rgb(240 199 94 / 0.22) 55%, rgb(240 199 94 / 0.05) 100%);
-  filter: blur(1.5px);
-  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
-  opacity: 0.85;
-}
-
-.scene__beam::after {
-  content: '';
+.scene__photo {
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(180deg, transparent 0 22px, rgb(253 244 236 / 0.16) 22px 24px, transparent 24px 46px);
-  animation: fall 2.8s linear infinite;
-  mix-blend-mode: screen;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+  animation: photo-in 2.4s var(--ease) both;
 }
 
-@keyframes fall {
-  to {
-    background-position: 0 46px;
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
   }
 }
 
-.scene__pool {
+/* lapisan espresso: gelap di tepi & bawah, terang di dinding bercahaya */
+.scene__shade {
   position: absolute;
-  left: 50%;
-  top: 56%;
-  width: 46%;
-  height: 14%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgb(240 199 94 / 0.42), rgb(240 199 94 / 0.12) 55%, transparent);
-  filter: blur(6px);
-}
-
-.scene__water {
-  position: absolute;
-  inset: 56% 0 0;
+  inset: 0;
   background:
-    repeating-linear-gradient(180deg, rgb(253 244 236 / 0.045) 0 1px, transparent 1px 9px),
-    linear-gradient(180deg, rgb(36 26 19 / 0) 0%, rgb(36 26 19 / 0.55) 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
-}
-
-.scene__lotus {
-  position: absolute;
-  left: 50%;
-  top: 56%;
-  width: clamp(130px, 17cqw, 240px);
-  transform: translate(-50%, -78%);
-  color: var(--emas-cahaya);
-  opacity: 0.9;
-  animation: rise 1.6s var(--ease) 0.3s both;
+    linear-gradient(180deg, rgb(46 33 24 / 0.55) 0%, rgb(46 33 24 / 0.15) 32%, rgb(46 33 24 / 0.35) 62%, rgb(36 26 19 / 0.92) 100%),
+    linear-gradient(90deg, rgb(46 33 24 / 0.72) 0%, rgb(46 33 24 / 0.1) 42%, rgb(46 33 24 / 0.1) 64%, rgb(46 33 24 / 0.6) 100%);
 }
 
 .scene__ring {
@@ -372,17 +337,6 @@
   }
 }
 
-.scene__lotus {
-  animation-name: lotus-in;
-}
-
-@keyframes lotus-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -70%);
-  }
-}
-
 /* ---------- menu ponsel ---------- */
 .mmenu {
   position: fixed;
@@ -481,22 +435,12 @@
     display: none;
   }
 
-  .scene__beam {
-    width: 40%;
+  .scene__photo {
+    object-position: 46% 70%;
   }
 
-  .scene__pool {
-    width: 80%;
-    top: 70%;
-  }
-
-  .scene__lotus {
-    top: 70%;
-    width: 40cqw;
-  }
-
-  .scene__water {
-    inset: 70% 0 0;
+  .scene__shade {
+    background: linear-gradient(180deg, rgb(46 33 24 / 0.82) 0%, rgb(46 33 24 / 0.55) 45%, rgb(46 33 24 / 0.3) 65%, rgb(36 26 19 / 0.92) 100%);
   }
 
   .scene__dot {

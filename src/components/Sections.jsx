@@ -1,4 +1,4 @@
-import { contact, essence, promises, promo, services, steps, waLink } from '../content.js'
+import { contact, essence, gallery, promises, promo, services, steps, waLink } from '../content.js'
 import { Icon, Sparkle } from './Icons.jsx'
 import { Emblem } from './Logo.jsx'
 
@@ -41,6 +41,9 @@ export function About() {
       <div className="meaning" data-reveal>
         <Emblem className="meaning__mark" size={520} />
         <div className="meaning__ring" aria-hidden="true" />
+        <figure className="meaning__photo">
+          <img src={essence.meaning.image} alt={essence.meaning.imageAlt} loading="lazy" />
+        </figure>
         <div className="meaning__body">
           <Emblem size={84} />
           <h3>{essence.meaning.title}</h3>
@@ -85,6 +88,31 @@ export function Services() {
             >
               Pesan {s.name} <Icon name="arrow" size={16} />
             </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+export function Gallery() {
+  return (
+    <section className="section gallery" aria-labelledby="gallery-title">
+      <div className="gallery__head" data-reveal>
+        <p className="eyebrow">{gallery.eyebrow}</p>
+        <h2 id="gallery-title" className="shead__title">
+          {gallery.title}
+        </h2>
+        <p className="shead__lead">{gallery.lead}</p>
+      </div>
+
+      <ul className="gallery__grid">
+        {gallery.items.map((g, i) => (
+          <li key={g.src} data-reveal style={{ '--d': `${i * 120}ms` }}>
+            <figure>
+              <img src={g.src} alt={g.alt} loading="lazy" />
+              <figcaption>{g.caption}</figcaption>
+            </figure>
           </li>
         ))}
       </ul>

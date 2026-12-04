@@ -574,3 +574,124 @@
     right: -40%;
   }
 }
+
+/* ===== Foto pada kartu "Arti nama dan lambang" ===== */
+.meaning {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.meaning__photo {
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  box-shadow: 0 30px 60px -36px rgb(46 33 24 / 0.6);
+}
+
+.meaning__photo img,
+.gallery__grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.meaning:hover .meaning__photo img {
+  transform: scale(1.04);
+}
+
+/* ===== Galeri suasana ===== */
+.gallery {
+  padding-top: clamp(64px, 8vw, 120px);
+}
+
+.gallery__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px clamp(32px, 6vw, 96px);
+  align-items: end;
+}
+
+.gallery__head .eyebrow {
+  grid-column: 1 / -1;
+}
+
+.gallery__head .shead__title,
+.gallery__head .shead__lead {
+  margin-top: 0;
+}
+
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  padding: 0 0 clamp(40px, 4vw, 64px);
+  list-style: none;
+}
+
+/* foto tengah sedikit turun agar susunan terasa mengalir */
+.gallery__grid li:nth-child(2) {
+  margin-top: clamp(40px, 4vw, 64px);
+  margin-bottom: calc(-1 * clamp(40px, 4vw, 64px));
+}
+
+.gallery__grid figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+}
+
+.gallery__grid figure::after {
+  content: '';
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(180deg, transparent, rgb(46 33 24 / 0.75));
+  pointer-events: none;
+}
+
+.gallery__grid figure:hover img {
+  transform: scale(1.05);
+}
+
+.gallery__grid figcaption {
+  position: absolute;
+  left: 22px;
+  bottom: 18px;
+  z-index: 1;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 21px;
+  color: var(--krem);
+}
+
+@media (max-width: 760px) {
+  .meaning {
+    grid-template-columns: 1fr;
+  }
+
+  .meaning__photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .gallery__head {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery__grid li:nth-child(2) {
+    margin: 0;
+  }
+
+  .gallery__grid figure {
+    aspect-ratio: 4 / 3;
+  }
+}

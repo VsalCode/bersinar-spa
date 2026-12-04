@@ -4,24 +4,6 @@ import { contact, hero, nav, waLink } from '../content.js'
 import { Icon, Sparkle } from './Icons.jsx'
 import { Emblem, Logo } from './Logo.jsx'
 
-/* Teratai garis tipis sebagai titik fokus adegan (pengganti foto). */
-function LotusLine() {
-  return (
-    <svg className="scene__lotus" viewBox="0 0 240 150" aria-hidden="true">
-      <g fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round">
-        <circle cx="120" cy="14" r="5" />
-        <path d="M120 24c16 24 18 58 0 96-18-38-16-72 0-96Z" />
-        <path d="M116 118c-30-6-46-38-40-74 20 18 34 44 40 74Z" />
-        <path d="M124 118c30-6 46-38 40-74-20 18-34 44-40 74Z" />
-        <path d="M112 122c-38 4-66-14-80-40 32 4 60 18 80 40Z" />
-        <path d="M128 122c38 4 66-14 80-40-32 4-60 18-80 40Z" />
-        <path d="M108 126c-40 10-76 2-100-14 34-2 70 4 100 14Z" />
-        <path d="M132 126c40 10 76 2 100-14-34-2-70 4-100 14Z" />
-      </g>
-    </svg>
-  )
-}
-
 function NavBar({ stuck = false, open, onOpen }) {
   return (
     <div className={`hero__bar ${stuck ? 'is-stuck' : ''}`}>
@@ -103,12 +85,10 @@ export default function Hero() {
       </div>
 
       <section className="hero" aria-label="Bersinar SPA">
-        {/* Adegan latar: cahaya, air, teratai */}
+        {/* Latar foto dengan lapisan espresso agar teks krem tetap terbaca */}
         <div className="scene" aria-hidden="true">
-          <div className="scene__beam" />
-          <div className="scene__pool" />
-          <div className="scene__water" />
-          <LotusLine />
+          <img className="scene__photo" src={hero.image} alt="" fetchPriority="high" />
+          <div className="scene__shade" />
           <span className="scene__ring scene__ring--left" />
           <span className="scene__ring scene__ring--right" />
           <Sparkle className="scene__star scene__star--left" />

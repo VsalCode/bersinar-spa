@@ -29,6 +29,19 @@ export const hero = {
   word: 'Bersinar',
   lead: 'Perawatan setara spa premium, kini hadir di rumah Anda. Terapis kami tiba tepat waktu, Anda cukup bersantai.',
   tagline: 'A Light of Beauty, Care & Wellbeing',
+  image: '/images/room.png',
+}
+
+/* Foto suasana (Brand Guideline hlm. 7: cahaya hangat, tangan terapis, handuk, minyak). */
+export const gallery = {
+  eyebrow: 'Suasana',
+  title: 'Ketenangan yang kami bawa',
+  lead: 'Handuk bersih, minyak pilihan, cahaya yang lembut. Kamar Anda berubah menjadi ruang spa.',
+  items: [
+    { src: '/images/spa-room.png', alt: 'Ranjang pijat dengan handuk, minyak esensial, dan lilin yang menyala', caption: 'Ruang yang tenang' },
+    { src: '/images/facilities.png', alt: 'Handuk tergulung, botol minyak, dan lilin di atas meja kayu', caption: 'Perlengkapan lengkap' },
+    { src: '/images/massage.png', alt: 'Tangan terapis memijat bahu pelanggan', caption: 'Sentuhan terlatih' },
+  ],
 }
 
 export const essence = {
@@ -37,6 +50,8 @@ export const essence = {
   lead: 'Bersinar dari dalam, pulih di rumah.',
   body: 'Bersinar SPA adalah layanan pijat dan perawatan tubuh panggilan. Anda menerima perawatan setara spa premium tanpa harus keluar rumah, dari terapis yang terlatih dan dapat dipercaya.',
   meaning: {
+    image: '/images/massage-2.png',
+    imageAlt: 'Terapis menuangkan minyak pijat ke telapak tangan',
     title: 'Arti nama dan lambang',
     body: '“Bersinar” berarti memancarkan cahaya. Kelopak teratai melambangkan ketenangan dan kemurnian. Figur di tengahnya adalah Anda, yang pulih dan bercahaya kembali. Emas mewakili kualitas dan kehangatan.',
   },
