@@ -162,12 +162,56 @@
 }
 
 /* ---------- bar atas ---------- */
+/* slot menjaga tinggi bar agar isi hero tidak melompat saat bar menempel */
+.hero__slot {
+  min-height: calc(var(--pad) + 50px);
+}
+
 .hero__bar {
+  --pad: clamp(20px, 3.4vw, 48px);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 16px;
   padding: var(--pad) var(--pad) 0;
+}
+
+/* versi menempel: pil gelap di atas layar, dipindah ke <body> lewat portal */
+.hero__bar.is-stuck {
+  position: fixed;
+  top: 12px;
+  left: clamp(12px, 2.2vw, 32px);
+  right: clamp(12px, 2.2vw, 32px);
+  z-index: 45;
+  padding: 8px 20px 8px 18px;
+  border: 1px solid rgb(240 199 94 / 0.22);
+  border-radius: 999px;
+  background: rgb(46 33 24 / 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 16px 40px -24px rgb(46 33 24 / 0.7);
+  animation: bar-in 0.45s var(--ease);
+}
+
+.hero__bar.is-stuck .pillnav {
+  gap: clamp(20px, 4vw, 64px);
+  padding-block: 11px;
+  border-color: transparent;
+  background: none;
+}
+
+.hero__mark--logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+@keyframes bar-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
 }
 
 .hero__mark {

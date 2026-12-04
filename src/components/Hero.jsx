@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { contact, hero, nav, waLink } from '../content.js'
 import { Icon, Sparkle } from './Icons.jsx'
-import { Logo } from './Logo.jsx'
+import { Emblem, Logo } from './Logo.jsx'
 
 /* Teratai garis tipis sebagai titik fokus adegan (pengganti foto). */
 function LotusLine() {
@@ -21,8 +22,64 @@ function LotusLine() {
   )
 }
 
+function NavBar({ stuck = false, open, onOpen }) {
+  return (
+    <div className={`hero__bar ${stuck ? 'is-stuck' : ''}`}>
+      {stuck ? (
+        <a href="#beranda" className="hero__mark hero__mark--logo" aria-label="Bersinar SPA, ke beranda">
+          <Emblem size={40} tone="light" />
+          <span>Bersinar Spa</span>
+        </a>
+      ) : (
+        <span className="hero__mark">Home Spa</span>
+      )}
+
+      <nav className="pillnav" aria-label="Navigasi utama">
+        {nav.map((item) => (
+          <a key={item.href} href={item.href}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <a
+        className="hero__ig"
+        href={`https://instagram.com/${contact.instagram}`}
+        target="_blank"
+        rel="noreferrer"
+      >
+        <Icon name="instagram" size={26} title="Instagram Bersinar SPA" />
+      </a>
+
+      <button
+        type="button"
+        className="hero__menu"
+        aria-expanded={open}
+        aria-controls="mobile-menu"
+        onClick={onOpen}
+      >
+        <Icon name="menu" size={26} title="Buka menu" />
+      </button>
+    </div>
+  )
+}
+
 export default function Hero() {
   const [open, setOpen] = useState(false)
+  const [stuck, setStuck] = useState(false)
+  const slotRef = useRef(null)
+
+  /* Navbar menempel di atas layar begitu posisi aslinya di hero sudah lewat. */
+  useEffect(() => {
+    const slot = slotRef.current
+    if (!slot || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(
+      ([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < 0),
+      { threshold: 0 },
+    )
+    io.observe(slot)
+    return () => io.disconnect()
+  }, [])
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -59,35 +116,10 @@ export default function Hero() {
           <span className="scene__dot" />
         </div>
 
-        <div className="hero__bar">
-          <span className="hero__mark">Home Spa</span>
-
-          <nav className="pillnav" aria-label="Navigasi utama">
-            {nav.map((item) => (
-              <a key={item.href} href={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          <a
-            className="hero__ig"
-            href={`https://instagram.com/${contact.instagram}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Icon name="instagram" size={26} title="Instagram Bersinar SPA" />
-          </a>
-
-          <button
-            type="button"
-            className="hero__menu"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen(true)}
-          >
-            <Icon name="menu" size={26} title="Buka menu" />
-          </button>
+        <div className="hero__slot" ref={slotRef}>
+          {stuck ? createPortal(<NavBar stuck open={open} onOpen={() => setOpen(true)} />, document.body) : (
+            <NavBar open={open} onOpen={() => setOpen(true)} />
+          )}
         </div>
 
         <div className="hero__content">
