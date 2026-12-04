@@ -1,8 +1,10 @@
 import { useEffect } from 'react'
+import { Footer, MobileCta } from './components/Footer.jsx'
 import Hero from './components/Hero.jsx'
 import { About, Contact, Promo, Services, Steps } from './components/Sections.jsx'
 import './styles/hero.css'
 import './styles/sections.css'
+import './styles/footer.css'
 
 /* Menampilkan elemen [data-reveal] dengan halus saat masuk layar. */
 function useReveal() {
@@ -41,6 +43,8 @@ export default function App() {
         <Promo />
         <Contact />
       </main>
+      <Footer />
+      <MobileCta />
     </>
   )
 }
