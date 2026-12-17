@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 
 /*
  * Lambang teratai Bersinar SPA (versi vektor sementara).
@@ -41,8 +41,30 @@ export function Emblem({ size = 48, tone = 'gold', className = '' }) {
   )
 }
 
+/*
+ * Logo resmi (file dari Google Drive Bersinar SPA).
+ * File: public/images/logo-ofc.png.
+ * Bila file gagal dimuat, otomatis memakai logo vektor sementara di bawah.
+ */
+export const OFFICIAL_LOGO = '/images/logo-ofc.png'
+
 /* Logo lengkap: lambang + logotype "BERSINAR" dan "SPA" bergaris. */
 export function Logo({ tone = 'gold', size = 56, className = '' }) {
+  const [failed, setFailed] = useState(false)
+
+  if (!failed) {
+    return (
+      <span className={`logo logo--img ${className}`}>
+        <img
+          src={OFFICIAL_LOGO}
+          alt="Bersinar SPA"
+          style={{ width: size * 2.6, height: 'auto' }}
+          onError={() => setFailed(true)}
+        />
+      </span>
+    )
+  }
+
   return (
     <span className={`logo logo--${tone} ${className}`}>
       <Emblem size={size} tone={tone} />

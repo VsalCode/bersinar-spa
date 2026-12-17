@@ -1,5 +1,5 @@
-import { contact, essence, gallery, promises, promo, services, steps, waLink } from '../content.js'
-import { Icon, Sparkle } from './Icons.jsx'
+import { contact, essence, faq, gallery, promises, services, steps, waLink } from '../content.js'
+import { Icon } from './Icons.jsx'
 import { Emblem } from './Logo.jsx'
 
 /* Garis ganda emas dengan tulisan di tengah sebagai pemisah (hlm. 7). */
@@ -74,20 +74,33 @@ export function Services() {
             <span className="card__icon">
               <Icon name={s.icon} size={28} />
             </span>
+            {s.soon && <span className="card__badge">Segera hadir</span>}
             <h3 className="card__name">{s.name}</h3>
             <p className="card__desc">{s.desc}</p>
-            <div className="card__foot">
-              <span className="card__meta">{s.meta}</span>
-              <span className="card__price">{s.price}</span>
-            </div>
-            <a
-              className="card__link"
-              href={waLink(`Halo Bersinar SPA, saya ingin memesan ${s.name}.`)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Pesan {s.name} <Icon name="arrow" size={16} />
-            </a>
+            <ul className="card__items">
+              {s.items.map((it) => (
+                <li key={it}>{it}</li>
+              ))}
+            </ul>
+            {s.soon ? (
+              <a
+                className="card__link"
+                href={waLink(`Halo Bersinar SPA, saya ingin bertanya tentang ${s.name}.`)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Tanya admin <Icon name="arrow" size={16} />
+              </a>
+            ) : (
+              <a
+                className="card__link"
+                href={waLink(`Halo Bersinar SPA, saya ingin memesan ${s.name}.`)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Pesan {s.name} <Icon name="arrow" size={16} />
+              </a>
+            )}
           </li>
         ))}
       </ul>
@@ -152,27 +165,40 @@ export function Steps() {
   )
 }
 
-export function Promo() {
+export function Faq() {
   return (
-    <section className="promo-wrap" aria-labelledby="promo-title">
-      <div className="promo" data-reveal>
-        <span className="promo__ring" aria-hidden="true" />
-        <span className="promo__ring promo__ring--2" aria-hidden="true" />
-        <Sparkle className="promo__star" size={18} />
-        <p className="eyebrow eyebrow--light">{promo.eyebrow}</p>
-        <h2 id="promo-title" className="promo__title">
-          {promo.title}
-        </h2>
-        <p className="promo__body">{promo.body}</p>
-        <p className="promo__note">{promo.note}</p>
-        <a
-          className="btn btn--ghost btn--ghost-light"
-          href={waLink('Halo Bersinar SPA, saya ingin memesan layanan Sinar Fast.')}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Pesan Sinar Fast
-        </a>
+    <section className="section faq" id="faq">
+      <SectionHead
+        eyebrow="FAQ"
+        title="Pertanyaan yang sering diajukan"
+        lead="Belum menemukan jawabannya? Tanyakan langsung ke admin kami."
+        align="center"
+      />
+
+      <div className="faq__list">
+        {faq.map((f, i) => {
+          const List = f.ordered ? 'ol' : 'ul'
+          return (
+            <details key={f.q} className="faq__item" data-reveal style={{ '--d': `${Math.min(i, 5) * 60}ms` }}>
+              <summary>
+                <span>{f.q}</span>
+                <Icon name="plus" size={20} className="faq__icon" />
+              </summary>
+              <div className="faq__answer">
+                {f.a?.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+                {f.list && (
+                  <List>
+                    {f.list.map((li) => (
+                      <li key={li}>{li}</li>
+                    ))}
+                  </List>
+                )}
+              </div>
+            </details>
+          )
+        })}
       </div>
     </section>
   )

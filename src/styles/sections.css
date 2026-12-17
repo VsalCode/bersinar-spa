@@ -239,23 +239,47 @@
   color: var(--espresso-70);
 }
 
-.card__foot {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 24px;
-  padding-top: 16px;
+.card__items {
+  display: grid;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 16px 0 0;
   border-top: 1px solid var(--pasir);
-  font-size: 13px;
+  list-style: none;
+  font-size: 14px;
+  color: var(--espresso);
 }
 
-.card__meta {
-  color: var(--espresso-70);
+.card__items li {
+  position: relative;
+  padding-left: 18px;
 }
 
-.card__price {
-  font-weight: 500;
+.card__items li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--emas);
+}
+
+.card__badge {
+  position: absolute;
+  top: 28px;
+  right: 24px;
+  padding: 5px 12px;
+  border: 1px solid rgb(184 134 11 / 0.45);
+  border-radius: 999px;
+  font-family: var(--f-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--emas-tua);
+  background: rgb(240 199 94 / 0.14);
 }
 
 .card__link {
@@ -372,72 +396,76 @@
   color: var(--espresso-70);
 }
 
-/* ===== Promo Sinar Fast (latar Espresso, hlm. 8) ===== */
-.promo-wrap {
-  padding: clamp(80px, 11vw, 150px) clamp(12px, 2.2vw, 32px) 0;
+/* ===== FAQ ===== */
+.faq__list {
+  display: grid;
+  gap: 12px;
+  max-width: 860px;
+  margin: clamp(40px, 5vw, 64px) auto 0;
 }
 
-.promo {
-  position: relative;
-  overflow: hidden;
+.faq__item {
+  border: 1px solid var(--pasir);
+  border-radius: var(--radius-card);
+  background: #fffaf5;
+  transition: border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.faq__item[open] {
+  border-color: rgb(184 134 11 / 0.5);
+  box-shadow: 0 20px 44px -32px rgb(46 33 24 / 0.35);
+}
+
+.faq__item summary {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
-  padding: clamp(72px, 10vw, 140px) var(--gutter);
-  border-radius: var(--radius-frame);
-  background:
-    radial-gradient(50% 70% at 50% 0%, rgb(240 199 94 / 0.14), transparent 70%),
-    var(--espresso);
-  color: var(--krem);
-  isolation: isolate;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--f-display);
+  font-size: clamp(15px, 1.3vw, 17px);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--espresso);
 }
 
-.promo__ring {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(90vw, 760px);
-  aspect-ratio: 1;
-  border: 1px solid rgb(253 244 236 / 0.12);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  z-index: -1;
+.faq__item summary::-webkit-details-marker {
+  display: none;
 }
 
-.promo__ring--2 {
-  width: min(64vw, 520px);
-  border-color: rgb(240 199 94 / 0.18);
+.faq__icon {
+  flex: none;
+  color: var(--emas);
+  transition: transform 0.4s var(--ease);
 }
 
-.promo__star {
-  position: absolute;
-  top: calc(50% - min(32vw, 260px));
-  left: 50%;
-  translate: -50% -50%;
-  color: var(--emas-cahaya);
+.faq__item[open] .faq__icon {
+  transform: rotate(45deg);
 }
 
-.promo__title {
-  margin-top: 22px;
-  font-weight: 500;
-  font-size: clamp(44px, 8vw, 110px);
-  letter-spacing: 0.06em;
-  color: var(--emas-cahaya);
-}
-
-.promo__body {
-  margin-top: 14px;
-  font-family: var(--f-serif);
-  font-style: italic;
-  font-size: clamp(22px, 2.4vw, 32px);
-  color: var(--krem);
-}
-
-.promo__note {
-  margin: 10px 0 36px;
+.faq__answer {
+  padding: 0 24px 22px;
   font-size: 15px;
-  color: var(--krem-70);
+  line-height: 1.7;
+  color: var(--espresso-70);
+}
+
+.faq__answer p + p,
+.faq__answer p + ol,
+.faq__answer p + ul {
+  margin-top: 8px;
+}
+
+.faq__answer ol,
+.faq__answer ul {
+  margin: 0;
+  padding-left: 1.3em;
+}
+
+.faq__answer li + li {
+  margin-top: 4px;
 }
 
 /* ===== Kontak ===== */

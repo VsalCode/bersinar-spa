@@ -23,7 +23,7 @@ export function Footer() {
           <a href={waLink()} target="_blank" rel="noreferrer">
             <Icon name="chat" size={18} /> {contact.whatsappDisplay}
           </a>
-          <a href={`https://instagram.com/${contact.instagram}`} target="_blank" rel="noreferrer">
+          <a href={contact.instagramUrl} target="_blank" rel="noreferrer">
             <Icon name="instagram" size={18} /> @{contact.instagram}
           </a>
           <span>
@@ -40,13 +40,12 @@ export function Footer() {
   )
 }
 
-/* Tombol "Pesan sekarang" selalu terlihat di ponsel (hlm. 8). */
-export function MobileCta() {
+/* Tombol mengambang "Pesan sekarang" di pojok kanan bawah. */
+export function FloatingCta() {
   return (
-    <div className="mcta">
-      <a className="btn btn--primary" href={waLink()} target="_blank" rel="noreferrer">
-        <Icon name="chat" size={20} /> Pesan sekarang
-      </a>
-    </div>
+    <a className="btn btn--primary fcta" href={waLink()} target="_blank" rel="noreferrer">
+      <Icon name="chat" size={22} />
+      <span className="fcta__label">Pesan sekarang</span>
+    </a>
   )
 }

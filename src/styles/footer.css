@@ -87,32 +87,37 @@
   color: var(--krem-70);
 }
 
-/* ===== CTA tetap di ponsel ===== */
-.mcta {
-  display: none;
+/* ===== Tombol mengambang "Pesan sekarang" ===== */
+.fcta {
+  position: fixed;
+  right: clamp(16px, 2.5vw, 32px);
+  bottom: calc(clamp(16px, 2.5vw, 32px) + env(safe-area-inset-bottom));
+  z-index: 40;
+  min-height: 56px;
+  padding-inline: 1.4em 1.6em;
+  box-shadow: 0 14px 34px -12px rgb(46 33 24 / 0.55);
+}
+
+.fcta:hover {
+  box-shadow: 0 18px 40px -12px rgb(184 134 11 / 0.75);
 }
 
 @media (max-width: 900px) {
-  body {
-    padding-bottom: 88px;
+  /* di ponsel cukup ikon bulat agar tidak menutupi konten */
+  .fcta {
+    width: 60px;
+    height: 60px;
+    min-height: 0;
+    padding: 0;
   }
 
-  .mcta {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 40;
-    display: block;
-    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-    background: rgb(253 244 236 / 0.86);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-top: 1px solid var(--pasir);
-  }
-
-  .mcta .btn {
-    width: 100%;
+  .fcta__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 
   .footer__top {

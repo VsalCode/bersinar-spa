@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
-import { Footer, MobileCta } from './components/Footer.jsx'
+import { Footer, FloatingCta } from './components/Footer.jsx'
 import Hero from './components/Hero.jsx'
-import { About, Contact, Gallery, Promo, Services, Steps } from './components/Sections.jsx'
+import { About, Contact, Faq, Gallery, Services, Steps } from './components/Sections.jsx'
 import './styles/hero.css'
 import './styles/sections.css'
 import './styles/footer.css'
@@ -41,11 +41,11 @@ export default function App() {
         <Services />
         <Gallery />
         <Steps />
-        <Promo />
+        <Faq />
         <Contact />
       </main>
       <Footer />
-      <MobileCta />
+      <FloatingCta />
     </>
   )
 }

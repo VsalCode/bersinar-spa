@@ -3,16 +3,16 @@
  * Gaya bahasa (Brand Guideline hlm. 2): sopan, bersahabat, kalimat pendek,
  * tanpa jargon, tanpa janji medis seperti "menyembuhkan".
  *
- * TODO sebelum tayang: isi nomor WhatsApp, Instagram, area layanan,
- * serta durasi & harga tiap layanan dengan data resmi.
+ * TODO sebelum tayang: isi nomor WhatsApp dan jam operasional resmi.
  */
 
 export const contact = {
   whatsapp: '6280000000000', // TODO: nomor WhatsApp resmi (format 62…)
   whatsappDisplay: '+62 800-0000-0000', // TODO
-  instagram: 'bersinarspa', // TODO: akun Instagram resmi
+  instagram: 'bersinar_spa',
+  instagramUrl: 'https://www.instagram.com/bersinar_spa/',
   hours: 'Setiap hari, 08.00–22.00', // TODO
-  area: 'Melayani panggilan ke rumah, hotel, dan apartemen', // TODO: kota/area
+  area: 'Melayani Panggilan Ke Tempat Anda Area Jabodetabek',
 }
 
 export const waLink = (text = 'Halo Bersinar SPA, saya ingin memesan perawatan.') =>
@@ -22,6 +22,7 @@ export const nav = [
   { label: 'Beranda', href: '#beranda' },
   { label: 'Layanan', href: '#layanan' },
   { label: 'Tentang', href: '#tentang' },
+  { label: 'FAQ', href: '#faq' },
   { label: 'Kontak', href: '#kontak' },
 ]
 
@@ -58,52 +59,114 @@ export const essence = {
   values: ['Tenang', 'Hangat', 'Elegan', 'Profesional', 'Terpercaya'],
 }
 
-/* icon: lotus | hands | drop | leaf | mother | bolt  (lihat components/Icons.jsx) */
+/*
+ * icon: lotus | hands | drop | leaf | mother | family | flame  (lihat components/Icons.jsx)
+ * soon: true → ditampilkan dengan label "Segera hadir".
+ * Sinar Kantor belum ditampilkan (revisi klien).
+ */
 export const services = [
   {
     icon: 'hands',
-    name: 'Pijat Relaksasi',
-    desc: 'Pijatan lembut untuk melepas lelah dan menenangkan pikiran, di kamar Anda sendiri.',
-    meta: '60 / 90 menit', // TODO: durasi resmi
-    price: 'Hubungi kami', // TODO: harga resmi
+    name: 'Sinar Relax',
+    desc: 'Pijat tubuh untuk melepas lelah dan menenangkan pikiran, di tempat Anda sendiri.',
+    items: ['Pijat Relaksasi 60 / 90 / 120 menit', 'Pijat + Totok Wajah 90 menit'],
   },
   {
-    icon: 'drop',
-    name: 'Pijat Aromaterapi',
-    desc: 'Minyak esensial pilihan dan sentuhan ritmis untuk tubuh yang terasa ringan kembali.',
-    meta: '90 menit',
-    price: 'Hubungi kami',
-  },
-  {
-    icon: 'lotus',
-    name: 'Perawatan Kulit',
-    desc: 'Lulur dan masker tubuh untuk kulit yang terasa halus, segar, dan bercahaya.',
-    meta: '90 menit',
-    price: 'Hubungi kami',
-    accent: 'blush',
-  },
-  {
-    icon: 'mother',
-    name: 'Perawatan Ibu',
-    desc: 'Pijat yang aman dan nyaman untuk ibu hamil dan ibu pascamelahirkan, oleh terapis berpengalaman.',
-    meta: '60 / 90 menit',
-    price: 'Hubungi kami',
-    accent: 'blush',
-  },
-  {
-    icon: 'leaf',
-    name: 'Ritual Herbal',
-    desc: 'Kompres dan ramuan herbal Nusantara yang menghangatkan tubuh dan menenangkan.',
-    meta: '90 menit',
-    price: 'Hubungi kami',
+    icon: 'flame',
+    name: 'Sinar Hangat',
+    desc: 'Pijat dengan kerokan atau bekam, untuk badan yang pegal dan masuk angin.',
+    items: ['Pijat + Kerokan', 'Pijat + Bekam'],
     accent: 'herbal',
   },
   {
-    icon: 'bolt',
-    name: 'Sinar Fast',
-    desc: 'Terapis tiba lebih cepat. Untuk Anda yang ingin dirawat hari ini juga.',
-    meta: 'Layanan prioritas',
-    price: 'Hubungi kami',
+    icon: 'mother',
+    name: 'Sinar Mama',
+    desc: 'Pijat yang aman dan nyaman untuk ibu hamil, pascamelahirkan, dan menyusui. Terapis selalu perempuan.',
+    items: ['Pijat Ibu Hamil', 'Pijat Paket Pasca Melahirkan', 'Pijat Laktasi'],
+    accent: 'blush',
+  },
+  {
+    icon: 'family',
+    name: 'Sinar Keluarga',
+    desc: 'Pijat untuk bayi, anak, dan orang tua dalam satu kunjungan.',
+    items: ['Pijat Bayi / Anak', 'Pijat Ibu + Bayi', 'Paket Ayah – Ibu – Anak'],
+    accent: 'blush',
+  },
+  {
+    icon: 'lotus',
+    name: 'Sinar Pengantin',
+    desc: 'Perawatan persiapan sebelum hari pernikahan.',
+    items: ['Paket Pengantin: Pijat + Lulur + Totok Aura + Ratus'],
+    soon: true,
+  },
+]
+
+export const faq = [
+  {
+    q: 'Bersinar SPA melayani daerah mana?',
+    a: ['Untuk sementara ini Bersinar SPA melayani daerah Jabodetabek.'],
+  },
+  {
+    q: 'Apa saja layanan Bersinar SPA?',
+    a: ['Saat ini ada 5 layanan:'],
+    list: [
+      'Sinar Relax: Pijat Relaksasi',
+      'Sinar Hangat: Pijat dengan Kerokan / Bekam',
+      'Sinar Mama: Pijat Ibu Hamil, Pasca Melahirkan, maupun Laktasi',
+      'Sinar Keluarga: Pijat Keluarga (Ayah – Ibu – Anak)',
+      'Sinar Pengantin: Pijat Persiapan Sebelum Menikah',
+    ],
+  },
+  {
+    q: 'Layanan mana yang cocok untuk saya?',
+    a: [
+      'Pilih Sinar Relax bila Anda lelah dan ingin bersantai, atau Sinar Hangat bila badan terasa pegal dan masuk angin. Masih ragu? Ceritakan keluhan Anda ke admin, nanti kami bantu pilihkan.',
+    ],
+  },
+  {
+    q: 'Apakah bisa untuk bayi, anak, atau lansia?',
+    a: ['Tentu saja bisa.'],
+  },
+  {
+    q: 'Bagaimana cara memesan?',
+    ordered: true,
+    list: [
+      'Kirim pesan ke WhatsApp admin dengan menyertakan layanan yang mau dipesan, waktu, serta area.',
+      'Admin mengonfirmasi terapis, jadwal, dan total harga.',
+      'Setelah pembayaran diterima, terapis siap berangkat ke tempat Anda.',
+    ],
+  },
+  {
+    q: 'Bagaimana kalau saya ingin mengubah jadwal atau membatalkan?',
+    a: [
+      'Hubungi admin untuk reschedule, nanti admin akan menanyakan jadwal pengganti yang Anda inginkan. Perubahan jadwal paling lambat 30 menit setelah pembayaran dilakukan.',
+    ],
+  },
+  {
+    q: 'Bagaimana saya tahu terapis yang datang memang dari Bersinar SPA?',
+    a: [
+      'Admin mengirim identitas terapis sebelum kunjungan, dan terapis membawa ID Card resmi. Bila orang yang datang berbeda, jangan diterima dulu dan segera hubungi admin.',
+    ],
+  },
+  {
+    q: 'Bisakah saya memilih terapis?',
+    a: [
+      'Bisa. Sampaikan ke admin bila Anda ingin terapis tertentu atau terapis yang sama seperti sebelumnya, dan kami sesuaikan dengan jadwalnya. Khusus Sinar Mama, terapisnya selalu perempuan.',
+    ],
+  },
+  {
+    q: 'Apakah alamat dan data saya aman?',
+    a: ['Alamat Anda hanya kami pakai untuk kunjungan, dan hanya diberikan kepada terapis yang bertugas.'],
+  },
+  {
+    q: 'Apa yang perlu saya siapkan?',
+    a: [
+      'Cukup ruangan yang tenang dan tempat berbaring yang nyaman. Handuk bersih, minyak, dan perlengkapan lain kami bawa.',
+    ],
+  },
+  {
+    q: 'Bagaimana kalau saya kurang puas?',
+    a: ['Sampaikan ke admin, dan kami akan segera menindaklanjuti dalam 1 × 24 jam.'],
   },
 ]
 
@@ -119,10 +182,3 @@ export const promises = [
   { title: 'Tepat waktu', body: 'Kami menghargai waktu Anda, dari jadwal hingga selesai.' },
   { title: 'Privasi terjaga', body: 'Perawatan yang tenang dan sopan di ruang pribadi Anda.' },
 ]
-
-export const promo = {
-  eyebrow: 'Layanan khusus',
-  title: 'Sinar Fast',
-  body: 'Terapis tiba lebih cepat.',
-  note: 'Pesan sekarang, dirawat hari ini juga.',
-}

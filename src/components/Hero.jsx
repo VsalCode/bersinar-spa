@@ -26,7 +26,7 @@ function NavBar({ stuck = false, open, onOpen }) {
 
       <a
         className="hero__ig"
-        href={`https://instagram.com/${contact.instagram}`}
+        href={contact.instagramUrl}
         target="_blank"
         rel="noreferrer"
       >
