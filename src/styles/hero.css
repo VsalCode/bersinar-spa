@@ -11,10 +11,6 @@
   padding: 18px clamp(8px, 2vw, 24px) 16px;
 }
 
-.topbar__logo {
-  font-size: 19px;
-}
-
 .topbar__meta {
   font-size: 13px;
   line-height: 1.5;
@@ -141,7 +137,7 @@
   padding: var(--pad) var(--pad) 0;
 }
 
-/* versi menempel: pil gelap di atas layar, dipindah ke <body> lewat portal */
+/* versi menempel: pil krem (agar logo emas terbaca) di atas layar, dipindah ke <body> lewat portal */
 .hero__bar.is-stuck {
   position: fixed;
   top: 12px;
@@ -149,9 +145,9 @@
   right: clamp(12px, 2.2vw, 32px);
   z-index: 45;
   padding: 8px 20px 8px 18px;
-  border: 1px solid rgb(240 199 94 / 0.22);
+  border: 1px solid var(--line-light);
   border-radius: 999px;
-  background: rgb(46 33 24 / 0.94);
+  background: rgb(253 244 236 / 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 16px 40px -24px rgb(46 33 24 / 0.7);
@@ -165,11 +161,8 @@
   background: none;
 }
 
-.hero__mark--logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
+.hero__logo {
+  justify-self: start;
 }
 
 @keyframes bar-in {
@@ -249,6 +242,19 @@
   border: 0;
   background: none;
   cursor: pointer;
+}
+
+/* warna teks & ikon di atas pil krem */
+.hero__bar.is-stuck :is(.pillnav a, .hero__ig, .hero__menu) {
+  color: var(--espresso);
+}
+
+.hero__bar.is-stuck :is(.pillnav a, .hero__ig, .hero__menu):hover {
+  color: var(--emas-tua);
+}
+
+.hero__bar.is-stuck .pillnav a::after {
+  background: var(--emas);
 }
 
 /* ---------- isi ---------- */
@@ -452,10 +458,6 @@
 @media (max-width: 560px) {
   .topbar__meta {
     display: none;
-  }
-
-  .topbar__logo {
-    font-size: 16px;
   }
 
   .hero {

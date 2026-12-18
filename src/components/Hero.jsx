@@ -2,15 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { contact, hero, nav, waLink } from '../content.js'
 import { Icon, Sparkle } from './Icons.jsx'
-import { Emblem, Logo } from './Logo.jsx'
+import { Logo } from './Logo.jsx'
 
 function NavBar({ stuck = false, open, onOpen }) {
   return (
     <div className={`hero__bar ${stuck ? 'is-stuck' : ''}`}>
       {stuck ? (
-        <a href="#beranda" className="hero__mark hero__mark--logo" aria-label="Bersinar SPA, ke beranda">
-          <Emblem size={40} tone="light" />
-          <span>Bersinar Spa</span>
+        <a href="#beranda" className="hero__logo" aria-label="Bersinar SPA, ke beranda">
+          <Logo width={112} />
         </a>
       ) : (
         <span className="hero__mark">Home Spa</span>
@@ -75,7 +74,7 @@ export default function Hero() {
       {/* Header krem dengan logo lengkap (hlm. 8) */}
       <div className="topbar">
         <a href="#beranda" className="topbar__logo" aria-label="Bersinar SPA, ke beranda">
-          <Logo size={64} />
+          <Logo width={166} />
         </a>
         <p className="topbar__meta">
           Spa panggilan premium
@@ -136,7 +135,7 @@ export default function Hero() {
         <button type="button" className="mmenu__close" onClick={() => setOpen(false)}>
           <Icon name="close" size={28} title="Tutup menu" />
         </button>
-        <Logo tone="light" size={72} />
+        <Logo width={187} />
         <nav aria-label="Navigasi ponsel">
           {nav.map((item) => (
             <a key={item.href} href={item.href} onClick={() => setOpen(false)}>

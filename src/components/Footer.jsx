@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="footer">
       <div className="footer__top">
         <div className="footer__brand">
-          <Logo tone="light" size={80} />
+          <Logo width={208} />
           <p className="footer__tag">{hero.tagline}</p>
         </div>
 

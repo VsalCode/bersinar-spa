@@ -7,8 +7,8 @@
  */
 
 export const contact = {
-  whatsapp: '6280000000000', // TODO: nomor WhatsApp resmi (format 62…)
-  whatsappDisplay: '+62 800-0000-0000', // TODO
+  whatsapp: '6285283687453', // format 62…, tanpa + atau spasi
+  whatsappDisplay: '+62 852-8368-7453',
   instagram: 'bersinar_spa',
   instagramUrl: 'https://www.instagram.com/bersinar_spa/',
   hours: 'Setiap hari, 08.00–22.00', // TODO

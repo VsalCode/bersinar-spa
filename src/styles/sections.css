@@ -481,7 +481,6 @@
   bottom: -40px;
   width: min(900px, 120vw);
   transform: translateX(-50%);
-  color: var(--emas);
   opacity: 0.1;
   z-index: -1;
 }

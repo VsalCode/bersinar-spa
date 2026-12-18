@@ -39,7 +39,7 @@ export function About() {
       </div>
 
       <div className="meaning" data-reveal>
-        <Emblem className="meaning__mark" size={520} />
+        <Emblem className="meaning__mark" />
         <div className="meaning__ring" aria-hidden="true" />
         <figure className="meaning__photo">
           <img src={essence.meaning.image} alt={essence.meaning.imageAlt} loading="lazy" />
@@ -207,16 +207,7 @@ export function Faq() {
 export function Contact() {
   return (
     <section className="section contact" id="kontak">
-      <svg className="contact__lotus" viewBox="0 0 240 150" aria-hidden="true">
-        <g fill="none" stroke="currentColor" strokeWidth=".6" strokeLinecap="round">
-          <circle cx="120" cy="14" r="5" />
-          <path d="M120 24c16 24 18 58 0 96-18-38-16-72 0-96Z" />
-          <path d="M116 118c-30-6-46-38-40-74 20 18 34 44 40 74Z" />
-          <path d="M124 118c30-6 46-38 40-74-20 18-34 44-40 74Z" />
-          <path d="M112 122c-38 4-66-14-80-40 32 4 60 18 80 40Z" />
-          <path d="M128 122c38 4 66-14 80-40-32 4-60 18-80 40Z" />
-        </g>
-      </svg>
+      <Emblem className="contact__lotus" />
 
       <div className="contact__inner" data-reveal>
         <p className="eyebrow">Kontak</p>

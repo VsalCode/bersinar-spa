@@ -99,63 +99,23 @@ p {
 }
 
 /* ===== Logo ===== */
+/* logo-ofc.png berkanvas persegi (1254px) dengan ruang kosong: potong lewat CSS */
 .logo {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  line-height: 1;
-}
-
-.logo__type {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.logo__name {
-  font-family: var(--f-display);
-  font-weight: 500;
-  font-size: 1.15em;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.logo__spa {
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-  margin-top: 0.35em;
-  font-family: var(--f-display);
-  font-size: 0.5em;
-  letter-spacing: 0.5em;
-  text-transform: uppercase;
-  padding-left: 0.5em;
-}
-
-.logo__spa::before,
-.logo__spa::after {
-  content: '';
-  width: 2.6em;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.8;
-}
-
-/* logo-ofc.png berkanvas persegi dengan ruang kosong atas-bawah: potong lewat CSS */
-.logo--img img {
+  display: block;
   max-width: 100%;
+  height: auto;
   aspect-ratio: 1254 / 676;
   object-fit: cover;
   object-position: 50% 34.6%;
 }
 
-.logo--gold {
-  color: var(--emas-tua);
-}
-
-.logo--light {
-  color: var(--emas-cahaya);
+/* hanya lambang teratai: area 850 x 414 mulai dari titik (190, 198) */
+.emblem {
+  display: block;
+  aspect-ratio: 850 / 414;
+  background-repeat: no-repeat;
+  background-size: 147.53% auto;
+  background-position: 47.03% 23.57%;
 }
 
 /* ===== Tombol (hlm. 7) ===== */
